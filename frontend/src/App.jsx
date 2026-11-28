@@ -32,7 +32,7 @@ import MumbaiMap from "./MumbaiMap";
 import Ambulance3D from "./Ambulance3D";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api/ambulances";
+const API_URL = "https://lifeline-backend-9jre.onrender.com/api/ambulances";
 
 const navigation = [
   { label: "Overview", icon: LayoutDashboard },
