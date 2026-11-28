@@ -13,7 +13,37 @@ const PORT = process.env.PORT || 5000;
 
 // Store the latest processed reading for each ambulance.
 const ambulances = new Map();
+// Receive processed ambulance telemetry from Condense Output Connector.
+app.post("/api/telemetry", (req, res) => {
+  try {
+    const data = req.body;
+    const ambulanceId = data.ambulance_id || data.asset_id;
 
+    if (!ambulanceId) {
+      return res.status(400).json({
+        success: false,
+        message: "Ambulance ID is required"
+      });
+    }
+
+    ambulances.set(ambulanceId, data);
+
+    console.log(`Received telemetry from ${ambulanceId}`);
+
+    return res.status(200).json({
+      success: true,
+      message: "Telemetry received successfully",
+      ambulance_id: ambulanceId
+    });
+  } catch (error) {
+    console.error("Telemetry error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to receive telemetry"
+    });
+  }
+});
 app.get("/api/health", (req, res) => {
   res.json({
     status: "Backend running",
